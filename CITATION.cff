@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Erdős Problem #916: Thomassen's Special K₄-Subdivision Theorem in Lean 4"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+repository-code: "https://github.com/TWildberger/erdos-916-thomassen-wheel"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - graph theory
+  - connectivity
+  - Erdos problems
+  - Carsten Thomassen
+  - Watkins-Mesner theorem
+abstract: >-
+  Unconditional, sorry-free, native_decide-free, custom-axiom-free stock-Mathlib Lean 4.36.0
+  formalization of Erdős Problem #916 (Thomassen 1974, matching FormalConjectures/ErdosProblems/916.lean
+  in google-deepmind/formal-conjectures token-for-token): proving that every finite simple graph on
+  n >= 2 vertices with 2n - 2 edges contains a cycle and a vertex outside the cycle adjacent to at
+  least three distinct vertices on the cycle, together with a self-contained formalization of the
+  Watkins–Mesner (1967) three-vertex cycle obstruction theorem for finite 2-connected graphs.

@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: 'Erdős Problem #916: Thomassen''s Special K₄-Subdivision Theorem'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of Erdős Problem #916
+    (Thomassen's 1974 theorem, Erdos916.erdos_916): every finite simple graph on
+    n >= 2 vertices with 2n - 2 edges contains a cycle and a vertex outside the
+    cycle adjacent to at least three distinct vertices on the cycle. Matches
+    FormalConjectures/ErdosProblems/916.lean token-for-token on namespace Erdos916
+    and theorem erdos_916, proved via a self-contained formalization of the
+    Watkins–Mesner (1967) three-vertex cycle obstruction theorem and Thomassen's
+    (1974) strong-induction wheel decomposition.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C38'
+  - '05C40'
+  - '68V20'
+sources:
+- title: 'A minimal condition implying a special K₄-subdivision in a graph'
+  authors:
+  - Carsten Thomassen
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/916
+  location: 'Archiv der Mathematik 25 (1974), 210–215'
+  note: >-
+    Proves that every finite simple graph with n >= 4 vertices and at least
+    2n - 2 edges contains a cycle and a vertex outside the cycle adjacent to
+    at least three vertices of the cycle (Erdos916.erdos_916).
+- title: 'Cycles and Connectivity in Graphs'
+  authors:
+  - M. E. Watkins
+  - D. M. Mesner
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.4153/CJM-1967-121-2
+  location: 'Canadian Journal of Mathematics 19 (1967), 1319–1328'
+  note: >-
+    Characterizes three vertices in a 2-connected graph that lie on no common
+    cycle (Erdos916Proofs.watkins_mesner).
+- title: 'FormalConjectures/ErdosProblems/916.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/916.lean
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/916.lean
+  license: Apache-2.0
+  note: >-
+    Mirrors namespace Erdos916 and theorem erdos_916 verbatim using stock Mathlib
+    imports.
+- title: 'Erdős Problem #916'
+  authors:
+  - Thomas F. Bloom
+  type: web
+  relationship: background
+  id: https://www.erdosproblems.com/916
+  location: https://www.erdosproblems.com/916
+  note: >-
+    Records Erdős's 1967 problem strengthening Dirac (1960), proved by Thomassen
+    (1974).
+status:
+  scope: >-
+    Complete unconditional proof of Erdos916.erdos_916 (0 sorrys, 0 custom
+    axioms, 0 native_decide), together with a self-contained proof of the
+    Watkins–Mesner (1967) three-vertex cycle obstruction theorem in
+    Erdos916Proofs.WatkinsMesner.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time
+      Audit.lean, external leanchecker replay, validate-formalization.rb, and
+      check-lean-sources.py.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Verified verbatim theorem alignment with FormalConjectures/ErdosProblems/916.lean,
+    zero sorry / zero custom axiom / zero native_decide hygiene, and standard
+    axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos916
+  statements:
+  - source: 'FormalConjectures/ErdosProblems/916.lean (Thomassen 1974)'
+    lean: Erdos916.erdos_916
+    module: Solution
+    status: proved
+    note: >-
+      Exact verbatim match of theorem Erdos916.erdos_916 for all n >= 2.
+  - source: 'Watkins–Mesner (1967), Canad. J. Math. 19'
+    lean: Erdos916Proofs.watkins_mesner
+    module: Erdos916Proofs.WatkinsMesner
+    status: proved
+    note: >-
+      Complete formalization of the three-vertex cycle obstruction decomposition
+      for finite 2-connected graphs.
+acknowledgements: >-
+  Mathematical credit belongs to Paul Erdős (1967), Gabriel Dirac (1960),
+  Carsten Thomassen (1974), and Mark E. Watkins & Dale M. Mesner (1967).
+  We thank Google DeepMind's Formal Conjectures authors for
+  FormalConjectures/ErdosProblems/916.lean and the Mathlib community.
